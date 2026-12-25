@@ -1,18 +1,10 @@
 import Link from "next/link";
-import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
 import type { ReactNode } from "react";
 import { SignOutButton } from "@/components/auth/sign-out-button";
-import { getCurrentUser } from "@/lib/api/auth";
 
-export default async function PrivateLayout({ children }: { children: ReactNode }) {
-  const cookieHeader = (await cookies()).toString();
-  try {
-    await getCurrentUser(cookieHeader);
-  } catch {
-    redirect("/sign-in");
-  }
+export const instant = false;
 
+export default function PrivateLayout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-muted/30">
       <header className="border-b bg-background">
@@ -21,7 +13,18 @@ export default async function PrivateLayout({ children }: { children: ReactNode 
           <SignOutButton />
         </div>
       </header>
-      <main className="mx-auto max-w-6xl px-6 py-10">{children}</main>
     </div>
+  );
+}
+
+
+
+function PrivateLayoutFallback() {
+  return (
+    <main aria-busy="true" className="mx-auto max-w-6xl px-6 py-10">
+      <div className="h-4 w-32 animate-pulse rounded bg-muted" />
+      <div className="mt-3 h-9 w-48 animate-pulse rounded bg-muted" />
+      <div className="mt-3 h-4 w-72 animate-pulse rounded bg-muted" />
+    </main>
   );
 }

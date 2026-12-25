@@ -57,6 +57,7 @@ export class AuthController {
     return { user: result.user };
   }
 
+  @Public()
   @Post('sign-out')
   @HttpCode(204)
   async signOut(

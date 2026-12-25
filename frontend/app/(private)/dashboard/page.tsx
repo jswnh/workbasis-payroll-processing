@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = { title: "Dashboard | Workbasis" };
+export const instant = false;
 
 export default function DashboardPage() {
   return (
