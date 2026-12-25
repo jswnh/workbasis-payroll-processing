@@ -12,6 +12,12 @@ docker compose -f compose.dev.yaml up --build
 
 The frontend is available at `http://localhost:3000` and the backend at `http://localhost:3001`. Source directories are mounted for hot reload.
 
+After changing backend dependencies, rebuild the image and recreate the backend container so its `node_modules` volume is refreshed:
+
+```sh
+docker compose -f compose.dev.yaml up --build --force-recreate backend
+```
+
 If a dependency added to `frontend/package.json` cannot be found in the frontend container, refresh the persistent frontend dependencies volume:
 
 ```sh
