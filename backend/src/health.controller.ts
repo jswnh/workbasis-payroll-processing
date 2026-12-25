@@ -1,11 +1,13 @@
-import { Controller, Get, ServiceUnavailableException } from '@nestjs/common';
+import { Controller, Get, ServiceUnavailableException, SetMetadata } from '@nestjs/common';
 import { DatabaseService } from './database/database.service.js';
+import { PUBLIC_ROUTE } from './auth/auth.guard.js';
 
 @Controller('health')
 export class HealthController {
   constructor(private readonly databaseService: DatabaseService) {}
 
   @Get()
+  @SetMetadata(PUBLIC_ROUTE, true)
   async ping(): Promise<{ status: 'ok'; database: 'ok' }> {
     try {
       await this.databaseService.checkConnection();

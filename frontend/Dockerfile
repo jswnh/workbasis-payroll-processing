@@ -3,13 +3,17 @@ WORKDIR /app
 COPY package*.json ./
 
 FROM base AS development
-RUN npm ci
+RUN npm install
 COPY . .
 EXPOSE 3000
 CMD ["npm", "run", "dev", "--", "--hostname", "0.0.0.0"]
 
 FROM base AS build
-RUN npm ci
+ARG NEXT_PUBLIC_API_BASE_URL=http://localhost:3001/v1
+ARG NEXT_PUBLIC_GOOGLE_AUTH_ENABLED=false
+ENV NEXT_PUBLIC_API_BASE_URL=$NEXT_PUBLIC_API_BASE_URL
+ENV NEXT_PUBLIC_GOOGLE_AUTH_ENABLED=$NEXT_PUBLIC_GOOGLE_AUTH_ENABLED
+RUN npm install
 COPY . .
 RUN npm run build
 
@@ -19,6 +23,6 @@ WORKDIR /app
 COPY --from=build /app/package*.json ./
 COPY --from=build /app/.next ./.next
 COPY --from=build /app/public ./public
-RUN npm ci --omit=dev
+RUN npm install --omit=dev
 EXPOSE 3000
 CMD ["npm", "run", "start", "--", "--hostname", "0.0.0.0"]

@@ -49,6 +49,9 @@ async function bootstrap() {
     type: VersioningType.URI,
     defaultVersion: '1',
   });
+  const frontendUrl = (process.env.FRONTEND_URL ?? 'http://localhost:3000').replace(/\/$/, '');
+  app.enableCors({ origin: frontendUrl, credentials: true });
+  app.enableCsrfProtection({ trustedOrigins: [frontendUrl] });
 
   if (process.env.NODE_ENV !== 'production') {
     const docsAuth = secureDocsAuth();

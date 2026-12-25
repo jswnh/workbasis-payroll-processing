@@ -8,7 +8,7 @@ Set `DATABASE_URL` in `backend/.env.local` for development and `backend/.env` fo
 
 ## Schema and migrations
 
-Add table definitions under `src/database/schema.ts`. Generate and apply migration files explicitly:
+Add table definitions under `src/database/schemas/` and export them from `src/database/schemas/index.ts`. Generate and apply migration files explicitly:
 
 ```sh
 npm run db:generate
@@ -16,6 +16,8 @@ npm run db:migrate
 ```
 
 The commands load `.env.local` unless `NODE_ENV=production`, when they load `.env`. To use separate migration credentials, pass `DATABASE_MIGRATION_URL` only to the one-off command, for example `DATABASE_MIGRATION_URL='...' npm run db:migrate`. The running app only uses `DATABASE_URL`. The app does not apply migrations during startup.
+
+Authentication adds columns to `users` and the `auth_sessions`, `google_auth_states`, and `auth_rate_limits` tables. Generate the migration after reviewing those schema definitions, then apply it manually.
 
 ## Database access and security
 

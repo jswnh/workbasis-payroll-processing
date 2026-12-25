@@ -27,7 +27,7 @@ services:
       NODE_ENV: development
       PORT: 3000
       WATCHPACK_POLLING: "true"
-    command: npm run dev -- --hostname 0.0.0.0
+    command: sh ./scripts/ensure-deps.sh
     ports:
       - "3000:3000"
     volumes:
