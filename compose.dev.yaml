@@ -9,7 +9,7 @@ services:
     environment:
       NODE_ENV: development
       PORT: 3001
-    command: npm run start:dev -- --host 0.0.0.0
+    command: sh ./scripts/ensure-deps.sh
     ports:
       - "3001:3001"
     volumes:

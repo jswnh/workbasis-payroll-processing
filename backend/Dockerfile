@@ -4,9 +4,10 @@ COPY package*.json ./
 
 FROM base AS development
 RUN npm install
+RUN sha256sum package.json package-lock.json | sha256sum | cut -d' ' -f1 > node_modules/.package-files-hash
 COPY . .
 EXPOSE 3001
-CMD ["npm", "run", "start:dev", "--", "--host", "0.0.0.0"]
+CMD ["sh", "./scripts/ensure-deps.sh"]
 
 FROM base AS build
 RUN npm install
