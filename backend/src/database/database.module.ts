@@ -11,7 +11,7 @@ import postgres, { type Sql } from 'postgres';
 import { DATABASE, DATABASE_CLIENT } from './database.tokens.js';
 import { DatabaseRepository } from './database.repository.js';
 import { DatabaseService } from './database.service.js';
-import { schema } from './schemas/index.js';
+import * as schema from './schemas/index.js';
 
 export type Database = PostgresJsDatabase<typeof schema>;
 
