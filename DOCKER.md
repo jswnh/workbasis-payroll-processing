@@ -4,6 +4,8 @@
 
 Create `backend/.env.local` and `frontend/.env.local` for local settings. Both files are optional; Compose passes whichever files exist into the matching container.
 
+Set the backend's `DATABASE_URL` in `backend/.env.local` to a TLS-enabled PostgreSQL connection string.
+
 ```sh
 docker compose -f compose.dev.yaml up --build
 ```
@@ -21,6 +23,8 @@ docker compose -f compose.dev.yaml up --build
 ## Production
 
 Create `backend/.env` and `frontend/.env` with production settings. They are optional and are not copied into the images.
+
+Set the backend's `DATABASE_URL` in `backend/.env`. Apply database migrations explicitly before deploying a schema change; app startup does not migrate. For a separate migration credential, pass `DATABASE_MIGRATION_URL` only to the one-off migration command.
 
 ```sh
 docker compose -f compose.prod.yaml up --build -d
