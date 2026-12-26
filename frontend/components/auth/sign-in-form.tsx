@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useSignInForm } from "@/hooks/auth/useSignInForm";
-
+import { Button } from "@/components/ui/button";
 export function SignInForm({ googleError }: { googleError: boolean }) {
   const { form, onSubmit, isPending } = useSignInForm();
   const googleEnabled = process.env.NEXT_PUBLIC_GOOGLE_AUTH_ENABLED === "true";
@@ -45,9 +45,9 @@ export function SignInForm({ googleError }: { googleError: boolean }) {
           />
           {form.formState.errors.password ? <p id="sign-in-password-error" className="text-sm text-destructive">{form.formState.errors.password.message}</p> : null}
         </div>
-        <button className="h-10 w-full rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground disabled:opacity-60" disabled={isPending}>
+        <Button disabled={isPending}>
           {isPending ? "Signing in…" : "Sign in"}
-        </button>
+        </Button>
       </form>
       {googleEnabled ? (
         <>
